@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 94249,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "32f3bf879827f79fc448d92e918176f7bd7bef1a587590fece032fb04ff4b686",
+      "sha256": "32f3bf879827f79fc448d92e918176f7bd7bef1a587590fece032fb04ff4b686"
+    },
+    "source": {
+      "bytes": 12985,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "46f116569ad826001f609cc96e67b2443d875c1b78a956c66f3d101214851ae9",
+      "sha256": "46f116569ad826001f609cc96e67b2443d875c1b78a956c66f3d101214851ae9"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend Zixuan He’s recurrence (3 December 2026, WRS-P002588-v1, Theorem 2) for Dossou-Olory’s Problem 4.1 (JCMCC 128 (2026), p. 141), listed by Alghafri and Dossou-Olory (arXiv:2612.00029v1, §8.4(4), p. 39), by parametrizing all ties by divisors. The problem minimizes the number of connected induced subgraphs of a unicyclic graph of order n with c cut vertices. Alghafri and Dossou-Olory settled 1≤c≤4 for n−c≥5 and c=n−4 (Corollaries 3 and 49), and Dossou-Olory settled c=n−3. Mogensen’s chain theorem applies whenever an optimal chain is unicyclic. For c>0 we give another proof of the description stated by Bhattacharjee et al. (Anaxia Research, 7 December 2026) in terms of a cycle, a path of c−1 edges and terminal leaves. Factoring the score difference shows that ties occur infinitely often but only for odd c, and their number up to order X grows more slowly than every positive power of X.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 94249,
+      "sha256": "32f3bf879827f79fc448d92e918176f7bd7bef1a587590fece032fb04ff4b686",
+      "url": "/api/v1/collected-papers/alghafri-dossou-olory-2026-unicyclic-cut-minima/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-25T00:37:06.502159181Z",
+    "record": "alghafri-dossou-olory-2026-unicyclic-cut-minima",
+    "repository_name": "10.5281-zenodo.25617243-all-ties-in-dossou-olory-s-unicyclic-problem-4-1-as-listed-by-alghafri-and",
+    "source": {
+      "bytes": 12985,
+      "sha256": "46f116569ad826001f609cc96e67b2443d875c1b78a956c66f3d101214851ae9",
+      "url": "/api/v1/collected-papers/alghafri-dossou-olory-2026-unicyclic-cut-minima/files/source?version=1"
+    },
+    "title": "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-25T00:37:06.502159181Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "alghafri-dossou-olory-2026-unicyclic-cut-minima"
+  }
+}

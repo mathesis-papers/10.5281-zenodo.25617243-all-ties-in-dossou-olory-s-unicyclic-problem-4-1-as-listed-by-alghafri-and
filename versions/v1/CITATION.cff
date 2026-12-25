@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-25"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/alghafri-dossou-olory-2026-unicyclic-cut-minima?version=1"
+license: "CC-BY-4.0"

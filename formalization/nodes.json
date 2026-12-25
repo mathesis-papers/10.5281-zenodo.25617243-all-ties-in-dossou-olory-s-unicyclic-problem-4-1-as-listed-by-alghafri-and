@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean"
+      },
+      "lineage": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alghafri-dossou-olory-2026-unicyclic-cut-minima",
+      "scope": "in_scope",
+      "statement": "For integers $n,c\\ge0$, a simple connected unicyclic graph of order $n$\nwith $c$ cut vertices exists exactly when $d=n-c\\ge3$.\nAssume $d\\ge3$. For $c=0$ only the cycle occurs and it has $n(n-1)+1$ connected\nsets. For $c>0$ the minimum number of nonempty vertex sets inducing\nconnected subgraphs is the least value of $\\binom c2+c\\binom k2+t+(c+\\binom k2)2^t$ for\n$1\\le t\\le d-2$, with $k=d+1-t$. The minimizers up to isomorphism\nare exactly the $k$-cycles with a path of $c-1$ edges from one\nvertex and $t$ leaves at its far end, one for each minimizing $t$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "alghafri-dossou-olory-2026-unicyclic-cut-minima"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean"
+      },
+      "lineage": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alghafri-dossou-olory-2026-unicyclic-cut-minima",
+      "scope": "in_scope",
+      "statement": "Fix integers $c\\ge1$ and $n\\ge c+3$, and set $d=n-c$. Among simple\nconnected unicyclic graphs of order $n$ with $c$ cut vertices,\nthe minimum number of nonempty connected induced vertex sets is\nattained by at most two isomorphism classes. To get their cycle\nlengths, take the first integer $1\\le t\\le d-3$ for which, with\n$k=d+1-t$,\n\\begin{equation}\n \\Delta(t)=1-c(k-1)+2^t\\left(c+\\frac{(k-1)(k-4)}{2}\\right)\\ge0 .\n\\end{equation}\nUse $k$ alone if the inequality is strict and both $k,k-1$ if\nequality holds. If there is no such $t$, use only $3$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "alghafri-dossou-olory-2026-unicyclic-cut-minima"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:1:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean"
+      },
+      "lineage": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alghafri-dossou-olory-2026-unicyclic-cut-minima",
+      "scope": "in_scope",
+      "statement": "Consider finite simple connected unicyclic graphs of order $n$ with\n$c\\ge1$ cut vertices, $n\\ge c+3$. Exactly two isomorphism classes\nminimize the number of nonempty connected induced vertex sets\nif and only if the following construction gives $(n,c)$.\nChoose an integer $u\\ge1$, set $b=2^u$ and\n$A=1+b^2(b-3)/2$, and take any positive divisor $h$ of $|A|$. Put\n\\begin{equation}\n c=\\frac{A}{h}+\\frac b2(2b-3+h),\\qquad n=c+b+h+u .\n\\end{equation}\nThe pair $(u,h)$ is unique. For $t\\in\\{u,u+1\\}$ take a cycle of length\n$n-c+1-t$, a path of $c-1$ edges from one cycle vertex and $t$\nleaves at the far end (at the cycle vertex for $c=1$).\nThese two graphs are precisely the minimizers.\nEvery other feasible pair has a unique minimizer up to isomorphism.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "alghafri-dossou-olory-2026-unicyclic-cut-minima"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "cc79bb363f1a6fb35ea597aa419415430412049b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean"
+      },
+      "lineage": "collected:alghafri-dossou-olory-2026-unicyclic-cut-minima:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alghafri-dossou-olory-2026-unicyclic-cut-minima",
+      "scope": "in_scope",
+      "statement": "Let $T(X)$ count integer pairs $(n,c)$ with $3\\le n\\le X$ and\n$0\\le c\\le n-3$ for which two nonisomorphic simple connected\nunicyclic graphs of order $n$ with $c$ cut vertices minimize the\nnumber of nonempty connected induced vertex sets.\nFor every $\\varepsilon>0$, as $X\\to\\infty$,\n\\[\n \\log X\\,\\log\\log X\\ll T(X)\\ll_{\\varepsilon}X^{\\varepsilon}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "All ties in Dossou-Olory’s unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "alghafri-dossou-olory-2026-unicyclic-cut-minima"
+    }
+  ]
+}

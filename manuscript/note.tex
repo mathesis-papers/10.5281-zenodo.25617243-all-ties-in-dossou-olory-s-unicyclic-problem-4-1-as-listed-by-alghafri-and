@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={All ties in Dossou-Olory's unicyclic Problem 4.1 as listed by Alghafri and Dossou-Olory. Extending the results of Zixuan He and Bhattacharjee et al. on connected induced subgraphs},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Extremal graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{All ties in Dossou-Olory's unicyclic Problem~4.1\\
+as listed by Alghafri and Dossou-Olory\\[4pt]
+\large Extending the results of Zixuan He and Bhattacharjee et al.\\
+on connected induced subgraphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Zixuan He's recurrence (3 December 2026, WRS-P002588-v1,
+Theorem~2) for Dossou-Olory's Problem~4.1 (JCMCC 128 (2026), p.~141), listed by
+Alghafri and Dossou-Olory (arXiv:2612.00029v1, \S8.4(4), p.~39),
+by parametrizing all ties by divisors.
+The problem minimizes the number of connected induced subgraphs
+of a unicyclic graph of order $n$ with $c$ cut vertices.
+Alghafri and Dossou-Olory settled $1\le c\le 4$ for $n-c\ge 5$
+and $c=n-4$ (Corollaries~3 and~49), and Dossou-Olory settled $c=n-3$.
+Mogensen's chain theorem applies whenever an optimal chain is unicyclic.
+For $c>0$ we give another proof of the description stated by
+Bhattacharjee et al.\ (Anaxia Research, 7 December 2026) in terms of a cycle,
+a path of $c-1$ edges and terminal leaves.
+Factoring the score difference shows that ties occur infinitely often
+but only for odd $c$, and their number up to order $X$ grows more
+slowly than every positive power of $X$.
+\end{abstract}
+
+\section{The question and the answer}
+When can two nonisomorphic unicyclic graphs of the same order and cut count
+both minimize the number of connected induced subgraphs?
+We give a divisor formula for all such pairs of parameters.
+Each tie involves just two isomorphism classes, with consecutive cycle lengths.
+
+All graphs are finite and simple. A connected set is a nonempty
+vertex set inducing a connected subgraph. Write $N(G)$ for their
+number and $\mathcal U(n,c)$ for the connected graphs of order $n$
+with exactly one cycle and $c$ vertices whose deletion disconnects
+the graph. Dossou-Olory \cite[Problem~1, p.~21]{early},
+\cite[Problem~4.1, p.~141]{cut} asks
+\begin{quote}
+Characterise those graphs in $\mathcal U(n,c)$ with the smallest
+number of connected induced subgraphs.
+\end{quote}
+Alghafri and Dossou-Olory \cite[\S8.4(4), p.~39]{ad} list under
+\emph{Open problems}
+\begin{quote}
+Unicyclic graphs [10, Problem 4.1] for $5\le c\le n-5$, and for $c=n-3$.
+\end{quote}
+In this quotation [10] denotes \cite{cut}. The last case follows from Dossou-Olory's theorem over all
+unicyclic graphs \cite[Theorem~12, p.~9]{old},
+\cite[Theorem~9, p.~7]{min}. The unique minimizer, a triangle
+with a pendant path of $n-3$ edges, has exactly $n-3$ cuts and
+$(n^2+3n-4)/2$ connected sets. The one-cycle case of
+\cite[Theorem~1, p.~3]{cacti} recovers this result.
+
+Zixuan He \cite[Theorem~2, pp.~4--7]{he} generates all minimizers
+by a recurrence on rooted trees around the cycle. Bhattacharjee,
+Demetriades, Bhattacharya and Samal \cite{bd} state the reduction to
+one integer and give the difference formulas. We prove the reduction
+by concentrating the path lengths and then absorbing all extra leaves
+at once. The arithmetic of the differences gives the classification
+of ties in Theorem~\ref{allties}.
+
+\newpage
+Mogensen \cite[Theorem, p.~1]{mog} proves the chain conjecture of
+Alghafri and Dossou-Olory \cite[Conjecture~1, p.~4]{ad} over all
+connected graphs. Whenever an optimal chain is unicyclic,
+the unicyclic minimizers are precisely the one-cycle chains attaining that optimum.
+At $(n,c)=(13,7)$ Alghafri and Dossou-Olory
+\cite[Fig.~2 and \S8.2, pp.~4, 37--38]{ad} give $160$ for two squares
+and $161$ for the best one-cycle chain. Corollary~\ref{ties} shows
+that $161$ is best among \emph{all} unicyclic graphs, uniquely for
+a pentagon with a path of six edges ending in two leaves.
+
+\paragraph{The candidates.}
+For $c\ge1$ set $d=n-c\ge3$. Choose an integer $1\le t\le d-2$
+and put $k=d+1-t$. Start with a $k$-cycle, grow a path of $c-1$
+edges from one vertex and attach $t$ leaves at its far end.
+When $c=1$ the leaves attach to that cycle vertex. There are $n$
+vertices in total and the $c$ path vertices are precisely the cuts.
+These are the broom-tadpoles of \cite{bd}. Their score is
+\begin{equation}\label{formula}
+ P(t)=\binom c2+c\binom k2+t+\left(c+\binom k2\right)2^t .
+\end{equation}
+Indeed, the two ends of the path carry a rooted cycle and a rooted
+star. The cycle gives $1+\binom k2$ sets through its root (one full
+cycle and $j$ intervals of each size $1\le j<k$) and $\binom k2$
+avoiding it. The star gives $2^t$ through its root and $t$ avoiding
+it. The path has $\binom{c-1}2$ intervals missing both ends, $c-1$
+meeting each specified end alone and one meeting both.
+Multiplying by the respective rooted counts and adding sets avoiding
+the path gives \eqref{formula}. This specializes the chain formula
+\cite[Proposition~15, Eq.~(5), p.~15]{ad}. For $t=1$ it is the
+tadpole count \cite[Lemma~7, p.~6]{min}.
+
+\begin{theorem}\label{main}
+For integers $n,c\ge0$, a simple connected unicyclic graph of order $n$
+with $c$ cut vertices exists exactly when $d=n-c\ge3$.
+Assume $d\ge3$. For $c=0$ only the cycle occurs and it has $n(n-1)+1$ connected
+sets. For $c>0$ the minimum number of nonempty vertex sets inducing
+connected subgraphs is the least value of $\binom c2+c\binom k2+t+(c+\binom k2)2^t$ for
+$1\le t\le d-2$, with $k=d+1-t$. The minimizers up to isomorphism
+are exactly the $k$-cycles with a path of $c-1$ edges from one
+vertex and $t$ leaves at its far end, one for each minimizing $t$.
+\end{theorem}
+
+\section{One path carries the off-cycle cut vertices}
+\begin{proof}[Proof of Theorem~\ref{main}, first part]
+Delete the cycle edges to get one tree rooted at each cycle vertex.
+A vertex is cut exactly when it has a child \cite[Lemma~1, pp.~2--3]{he}.
+Each tree has a childless vertex, so a cycle of length $k$ requires
+$d\ge k\ge3$. For $c=0$ the cycle has $n$ proper intervals of each
+length $1$ to $n-1$ and the full set \cite[Lemma~6, p.~6]{min}.
+For $c>0$ the choice $t=1$ is He's feasibility witness
+\cite[Eq.~(3), p.~3]{he}.
+
+For $1\le c\le4$ and $d\ge5$, Corollary~3(a) and Table~1 of
+\cite[p.~5]{ad} give a unique minimizer of the stated form.
+It has $t=1$ except at $(n,c)=(8,3),(9,4),(10,4)$, where $t=2$.
+For $d=4$ and $c\ge2$, Corollary~3(b) of \cite[p.~5]{ad} gives the triangle with $t=2$.
+For $d=4,c=1$ a single cycle vertex bears all the leaves, so the
+triangle with two leaves and the square with one are the entire class.
+Both score $21$ \cite[Corollary~49(a), p.~36]{ad}. For $d=3$ the triangle with a pendant path is optimal
+by \cite[Theorem~9]{min}.
+
+We now treat $c\ge5$ and $d\ge5$. Choose a minimizer, which exists
+by finiteness. Write $h_H(v)$ for the number of connected sets of
+$H$ containing $v$. Identifying the root $r$ of a disjoint connected
+graph $K$ with $v$ gives the count
+\[
+ N(H)+N(K)-h_K(r)+(h_K(r)-1)h_H(v).
+\]
+Indeed, a set avoiding the joint lies on one side, and a set through
+it is a pair of rooted sets. Thus for $|V(K)|>1$ moving the joint
+to a vertex of smaller rooted count strictly improves the count.
+This is the re-hanging lemma of Alghafri and Dossou-Olory
+\cite[Lemma~32, p.~28]{ad}, extending the leaf case of
+Dossou-Olory \cite[Lemma~3.9, p.~129]{cut}.
+
+The next two moves specialize the strict branch comparison of
+Dossou-Olory, Alghafri and Gnonlonfoun \cite[Lemma~9, pp.~8--9]{cacti}.
+We track the cut vertices in each move.
+
+\emph{Branching.}
+Suppose $v$ has two cut children $u,w$. Take as $H$ the descendant
+tree at $v$ including $v$, and as $K$ the rest with $v$ retained
+as root. Let $p\le q$ be the rooted counts at $u,w$ in their
+descendant trees, interchanging the children if necessary. On
+deleting $vu$ in $H$ the count $R$ through $v$ on its side is at
+least $1+q$. Hence
+\[
+ h_H(v)-h_H(u)=R(1+p)-p(1+R)=R-p>0.
+\]
+Move $K$ to $u$. If $v$ was on the cycle, $u$ replaces it there.
+Otherwise the parent edge moves from $v$ to $u$. In both cases
+$v$ still separates $w$ from $u$, and $u$ retains a child.
+Every other vertex keeps its cut status since the two pieces retain
+their internal edges and meet at just one vertex. The order and the
+single cycle persist, contradicting minimality.
+
+\emph{Leaves on an internal vertex.}
+Let an off-cycle vertex $v$ have a cut child $u$ and a leaf child.
+Delete that leaf to form $H$, and write $z$ for the parent of $v$.
+In $H-v$ let $p,q$ count sets through $z,u$ in their respective
+components. Let $T\ge1$ count the choices at the remaining
+branches, allowing the empty choice in each. Then
+$h_H(v)=T(1+p)(1+q)$ and $h_H(z)=p(1+T(1+q))$, giving
+\[
+ h_H(v)-h_H(z)=T(1+q)-p,\qquad
+ h_H(v)-h_H(u)=T(1+p)-q.
+\]
+The differences sum to $2T+(T-1)(p+q)\ge2$.
+This is Li and Wang's tree identity \cite[Lemma~9, Eq.~(3), p.~5]{lw}
+applied along two bridges, as in \cite[entry for Lemma~2.5]{bd}. Reattaching the leaf at one
+of $z,u$ strictly decreases the count. Both are already cut vertices
+in $H$, and $v$ stays cut, again a contradiction.
+
+\emph{Path lengths.}
+Thus at each cycle vertex $i$ with children there are $\ell_i$
+direct leaves and a path of $x_i\ge0$ new cut vertices ending in
+$t_i\ge1$ leaves. For a vertex with only leaf children take $x_i=0$
+and designate one leaf as terminal. A connected set meeting the cycle
+at $i$ has $2^{\ell_i}(x_i+2^{t_i})$ choices in this tree, by
+taking a proper prefix or the entire path. Sets in this tree missing
+the cycle contribute
+\[
+ \ell_i+t_i+\binom{x_i}{2}+2^{t_i}x_i
+\]
+from single leaves and path intervals avoiding or reaching the end.
+
+Dossou-Olory \cite[Lemma~23, pp.~21--22]{pend} concentrates
+two ordinary pendant paths at a single vertex. We transfer only
+the internal lengths so both roots keep their terminal leaves.
+If $x_i,x_j>0$ at distinct roots, fix $b=x_i+x_j$ and replace the
+lengths by $y,b-y$, for $0\le y\le b$. Terminal leaves keep both
+roots cut even at the endpoints. The order and cut count stay fixed.
+The displayed counts give coefficient $1$ of $y^2$ for sets missing
+the cycle. By He's product rule \cite[Eq.~(1), p.~2]{he}, the intersection
+of a connected set with the cycle, if nonempty, is a cyclic interval
+or the full cycle. Each such intersection containing both roots
+contributes coefficient at most $-1$ by the product of the two varying
+factors and the positive choices at every other root. Both the full cycle and the cycle minus a third vertex qualify. All other contributions are affine. Strict concavity makes
+every interior value larger than the smaller endpoint value. Thus at
+most one length is positive.
+\end{proof}
+
+\section{Eliminating the direct leaves}
+\begin{proof}[Completion of the proof]
+Continue with $c,d\ge5$. Call the root of the positive path $0$,
+or choose any root with children if all lengths vanish. Let $x$ be
+its path length and $t$ its number of terminal leaves. Count every
+other leaf as a direct leaf, including those at $0$ outside this path.
+Suppose there are $r>0$ direct leaves. Let $s$ count the cycle
+vertices other than $0$ bearing at least one direct leaf.
+Put $m=r-s$. If the cycle has length $k$, then
+\[
+ c=1+s+x,\qquad n=k+x+t+r,\qquad d=k+t+m-1.
+\]
+Replace the cycle by one of length $k+m$ and lengthen the path by
+$s$, keeping just the $t$ terminal leaves. This has the same $n,c$.
+We show that the replacement strictly decreases $N$.
+
+Write $F=1+\binom{k}{2}$, $X=x+2^t\ge\max(2,6-s)$ and
+$H=mk+\binom m2$. Deleting the direct leaves gives the count
+\[
+ t+\binom{x}{2}+2^t x+(F-1)+XF .
+\]
+The replacement increases this baseline by
+\begin{equation}\label{cost}
+ sX+\binom s2+sF+(X+s+1)H,
+\end{equation}
+since $F$ increases by $H$ and $X$ by $s$.
+
+For the original graph, group sets meeting the cycle by their exact
+subset of direct leaves. Choosing exactly one specified leaf gives at least
+$F+(X-1)(k-1)$ choices. Indeed, $F$ cycle intervals (including the full
+cycle) contain its parent, and at least $k-1$ of them also contain
+$0$, by taking the whole cycle or deleting any one vertex other than
+the two specified vertices. Each of the latter admits $X$ path
+choices. For a comparison merging two trees, see
+\cite[entry for Proposition~4.2]{bd}. This expansion is related to Mogensen's block comparison
+\cite[Lemma~4, pp.~3--4]{mog}. Here the replacement must retain one
+cycle. For two or more prescribed leaves the full cycle gives $X$
+choices. When $s=1$ all the parents lie in a fixed pair with $0$,
+so at least $(k-1)X$ choices are available.
+
+If $s=0$, all parents are $0$. Compare the single-leaf shift in
+\cite[Lemma~5.1 in the results table]{bd}. The increase over baseline is exactly
+$m+XF(2^m-1)$, counting also the singleton leaves. It exceeds
+$(X+1)H$ since $F\ge k+1$, $X\ge6$ and $XF>(X+1)k$ for $k\ge3$
+(the difference is $X(k-1)(k-2)/2-k$). Indeed $2^m-1\ge m+\binom m2$.
+
+For $s\ge1$, set $h=k-1$ if $s=1$, and $h=1$ otherwise.
+Including the $r$ singleton leaves, the increase over baseline is at least
+\[
+ r+r\bigl(F+(X-1)(k-1)\bigr)+Xh(2^{s+m}-1-s-m).
+\]
+Subtract \eqref{cost}. Substituting $r=s+m$ and using $2^m\ge1+m+\binom m2$, we obtain the lower bound $A+Bm+C\binom m2$, where
+\begin{align*}
+ A&=(X-1)s(k-2)-\binom s2+Xh(2^s-1-s),\\
+ B&=F-(s+2)k+2+X\bigl(h(2^s-1)-1\bigr),\\
+ C&=Xh2^s-X-s-1 .
+\end{align*}
+Here $A>0$ since $1\le s\le k-1$ and $k\ge3$, and $C\ge0$ since
+$X\ge2$ and $2(2^s-1)\ge s+1$. For $s=1$,
+$B=F-3k+2+X(k-2)\ge-3+5>0$. For $s\ge2$, minimizing
+$\binom{k}{2}-(s+2)k$ over integers gives
+\[
+ B\ge 3-\binom{s+3}{2}+X(2^s-2)\ge0 .
+\]
+Indeed $X\ge4$ for $s=2$ and $X\ge3$ for $s=3$. For $s\ge4$ even $X=2$
+suffices, since the bound is positive at $4$ and increases by
+$2^{s+1}-(s+3)$ at each step. This proves strict improvement whenever
+$r>0$. Hence every minimizer has the stated form. Each candidate
+belongs to the class, so the least score and all its ties give precisely
+the minimum and the equality cases.
+\end{proof}
+\newpage
+\section{Locating the minimum}
+\begin{corollary}\label{ties}
+Fix integers $c\ge1$ and $n\ge c+3$, and set $d=n-c$. Among simple
+connected unicyclic graphs of order $n$ with $c$ cut vertices,
+the minimum number of nonempty connected induced vertex sets is
+attained by at most two isomorphism classes. To get their cycle
+lengths, take the first integer $1\le t\le d-3$ for which, with
+$k=d+1-t$,
+\begin{equation}\label{delta}
+ \Delta(t)=1-c(k-1)+2^t\left(c+\frac{(k-1)(k-4)}{2}\right)\ge0 .
+\end{equation}
+Use $k$ alone if the inequality is strict and both $k,k-1$ if
+equality holds. If there is no such $t$, use only $3$.
+\end{corollary}
+\begin{proof}
+We use the differences of Bhattacharjee et al.\
+\cite[entries for Lemma~5.2 and Theorem~1.2]{bd}.
+In the notation of \eqref{formula}, subtraction gives
+$P(t+1)-P(t)=\Delta(t)$. For two consecutive differences $k\ge5$ and
+\[
+ \Delta(t+1)-\Delta(t)=c+2^t\left(c+\frac{k^2-9k+16}{2}\right).
+\]
+The fraction is at least $-2$, so the differences strictly increase
+for $c\ge2$. For $c=1$ the difference in \eqref{delta} is positive
+when $k\ge5$, being at least $3+(k-1)(k-5)$, and at $k=4$ it is
+$2^t-2$, zero only if $t=1$. Thus the first nonnegative difference
+locates the minimum, with exactly two consecutive choices at a zero.
+Distinct cycle lengths give nonisomorphic graphs.
+\end{proof}
+
+\begin{theorem}\label{allties}
+Consider finite simple connected unicyclic graphs of order $n$ with
+$c\ge1$ cut vertices, $n\ge c+3$. Exactly two isomorphism classes
+minimize the number of nonempty connected induced vertex sets
+if and only if the following construction gives $(n,c)$.
+Choose an integer $u\ge1$, set $b=2^u$ and
+$A=1+b^2(b-3)/2$, and take any positive divisor $h$ of $|A|$. Put
+\begin{equation}\label{divisors}
+ c=\frac{A}{h}+\frac b2(2b-3+h),\qquad n=c+b+h+u .
+\end{equation}
+The pair $(u,h)$ is unique. For $t\in\{u,u+1\}$ take a cycle of length
+$n-c+1-t$, a path of $c-1$ edges from one cycle vertex and $t$
+leaves at the far end (at the cycle vertex for $c=1$).
+These two graphs are precisely the minimizers.
+Every other feasible pair has a unique minimizer up to isomorphism.
+\end{theorem}
+\begin{proof}
+A tie means $\Delta(u)=0$ by Corollary~\ref{ties}.
+Write $j=n-c-u=k-1\ge3$. By \eqref{delta},
+\[
+ (j-b)c=1+bj(j-3)/2>0.
+\]
+Thus $h=j-b>0$. Substituting $j=b+h$ gives
+$h(c-b(2b-3+h)/2)=A$, proving divisibility and \eqref{divisors}.
+Conversely, for $u=1$ we get $A=-1$, $h=c=1$ and $n=5$.
+For $u\ge2$ both terms of $c$ are positive integers.
+In either case $j=b+h\ge3$, so $u$ is a valid difference index,
+and reversing the calculation gives a tie. Its smaller leaf count
+determines $u$, and then $h=n-c-u-b$. Theorem~\ref{main} gives the graphs. Distinct choices therefore
+give distinct pairs $(n,c)$. In particular, for fixed $u$ the number of
+pairs with smaller leaf count $u$ equals the number of positive divisors
+of $|A|$.
+\end{proof}
+
+\newpage
+\section{How often do ties occur?}
+For $u\ge2$ in Theorem~\ref{allties}, $A$ is odd and $b/2$ is even, so \eqref{divisors}
+forces $c$ to be odd. The case $u=1$ also has odd $c$.
+Thus an even cut count always gives a unique minimizer, including
+the bare cycle for $c=0$.
+
+Taking $h=1$ for each $u\ge2$ gives infinitely many ties, with
+$c=1+b(b+1)(b-2)/2$. For $u=2$ the divisors of $9$ give
+$(n,c)=(28,21),(28,19),(44,29)$ for $h=1,3,9$.
+At $(28,21)$ a hexagon with two terminal leaves and a pentagon
+with three both score $671$.
+
+\begin{corollary}\label{rare}
+Let $T(X)$ count integer pairs $(n,c)$ with $3\le n\le X$ and
+$0\le c\le n-3$ for which two nonisomorphic simple connected
+unicyclic graphs of order $n$ with $c$ cut vertices minimize the
+number of nonempty connected induced vertex sets.
+For every $\varepsilon>0$, as $X\to\infty$,
+\[
+ \log X\,\log\log X\ll T(X)\ll_{\varepsilon}X^{\varepsilon}.
+\]
+\end{corollary}
+\begin{proof}
+For the lower bound take $2\le u\le L=\lfloor(\log_2 X)/5\rfloor$.
+In Theorem~\ref{allties},
+$A=(b-1)(b^2/2-b-1)$, so every positive divisor $v$ of $u$
+gives a distinct choice $h=2^v-1$ dividing $b-1$.
+Since $h<b$, \eqref{divisors} gives
+$n<b^3/2+3b^2/2+3b\le b^5\le X$.
+No pair is repeated. Counting multiples of each $v$ gives at least
+$\sum_{v=1}^L\lfloor L/v\rfloor-1\ge L\log(L+1)-L-1$ pairs.
+
+For the upper bound $b<X$ and $0<|A|<X^3$.
+For each $\eta>0$ the number of positive divisors of $m\ge1$
+is at most $C_\eta m^\eta$.
+Indeed, for primes $p\ge 2^{1/\eta}$ and exponents $a\ge1$,
+$a+1\le2^a\le p^{\eta a}$. For each of the finitely many smaller
+primes the ratios $(a+1)/p^{\eta a}$ are bounded.
+Multiply over primes. Taking $\eta=\varepsilon/6$ and summing over
+at most $\log_2 X$ values of $u$ proves the bound.
+\end{proof}
+
+\paragraph{Fixed number of non-cut vertices.}
+For $d=n-c=5$ and $c\ge5$ the two
+differences are $5-2c$ and $1+c$, so the square with two terminal
+leaves wins uniquely with $\binom c2+10c+26$ connected sets.
+This case also follows from Mogensen \cite[Theorem, p.~1]{mog}.
+The two chains have end orders $(2,5)$ and $(3,4)$, and
+\cite[Lemma~16(a), Eq.~(7), p.~15]{ad} gives the same difference
+$5-2c<0$ in favor of the unicyclic second chain.
+
+For fixed $d$ the eventual cycle length is explicit. Take the first
+$1\le t\le d-2$ with $2^t\ge d-t$. Such a $t$ exists at the latest
+at $d-2$. Each earlier difference has negative coefficient of $c$
+and hence is eventually negative. At the chosen $t$, if a difference
+exists, its coefficient is nonnegative and its constant term is
+positive. Thus $k=d+1-t$ eventually wins uniquely, and the minimum
+is a quadratic polynomial in $c$.
+
+\paragraph{Related questions.}
+The marked-set bound in \cite[\S8.4(3)]{ad} concerns a prescribed
+set in a 2-connected graph. See Ma and Zhang \cite[Corollaries~2 and~4]{mz}
+for that bound and its weighted form. Item~(5) concerns the count
+allowing non-induced subgraphs, studied under a girth condition by
+Pandey and Ravi \cite[Theorem~4.9, p.~17]{pr}.
+
+\paragraph{Proof coverage.}
+In Lean, \href{https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/Score.lean}{\texttt{Score.lean}} defines the larger family allowing direct leaves
+and its score. In \href{https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/MinimizerReduction.lean}{\texttt{MinimizerReduction.lean}},
+\texttt{minimizer\_pattern} puts every positive-cut minimizer in that
+family. In \href{https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/PatternMinimum.lean}{\texttt{PatternMinimum.lean}}, \texttt{mem\_minimizingPatterns}
+characterizes its tied codes.
+In \href{https://github.com/the-omega-institute/trureturing/blob/cc79bb363f1a6fb35ea597aa419415430412049b/D5/S3/Combinatorics/Graph/UnicyclicMinimization/GlobalMinimum.lean}{\texttt{GlobalMinimum.lean}}, \texttt{result} gives the lower bound and
+equality classes for this larger comparison, \texttt{global\_attainment}
+gives a witness, \texttt{class\_nonempty\_iff} characterizes feasibility
+and \texttt{global\_five\_noncut} gives the square case above.
+The file \href{https://github.com/anaxia-research/unicyclic-connected-sets/blob/7cfba0587c17b77c8bc0bbfe4879cce344932305/UnicyclicConnectedSets/Identities.lean}{\texttt{Identities.lean}}
+in \cite{bd} gives the algebra in \texttt{phi\_increment},
+\texttt{phi\_second\_difference} and \texttt{phi\_convex}, with
+$(q,l,t,k)$ there equal to $(c-1,t,2^t,k)$ here.
+The direct-leaf comparison, the classification of ties, the bounds
+on their frequency and the eventual length have written proofs here. The accompanying
+\texttt{verify.py} compares the formula and all equality classes
+with direct enumeration for $3\le n\le12$ and checks
+\eqref{divisors} against all scores for $c>0$ and $n\le 200$.
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{ad} A. Alghafri and A. A. V. Dossou-Olory,
+\emph{Graphs with a given number of cut vertices and the fewest connected
+induced subgraphs}, \href{https://arxiv.org/abs/2612.00029v1}{arXiv:2612.00029v1} (2026).
+\bibitem{old} A. A. V. Dossou-Olory,
+\emph{Graphs and unicyclic graphs with extremal connected subgraphs},
+\href{https://arxiv.org/abs/1812.02422v1}{arXiv:1812.02422v1} (2018).
+\bibitem{min} A. A. V. Dossou-Olory,
+\emph{Graphs and unicyclic graphs with extremal number of connected
+induced subgraphs}, Indian J. Discrete Math. \textbf{8} (2022), 47--67.
+Numbering and pages follow \href{https://arxiv.org/abs/1812.02422v2}{arXiv:1812.02422v2} (2019).
+\bibitem{pend} A. A. V. Dossou-Olory,
+\emph{Cut and pendant vertices and the number of connected induced subgraphs
+of a graph}, Eur. J. Math. \textbf{7} (2021), 766--792.
+\href{https://doi.org/10.1007/s40879-020-00443-8}{doi:10.1007/s40879-020-00443-8}.
+Numbering and pages follow \href{https://arxiv.org/abs/1910.04552v1}{arXiv:1910.04552v1} (2019).
+\bibitem{early} A. A. V. Dossou-Olory,
+\emph{Cut vertex and unicyclic graphs with the maximum number of connected
+induced subgraphs}, \href{https://arxiv.org/abs/2002.04411v1}{arXiv:2002.04411v1} (2020).
+\bibitem{cut} A. A. V. Dossou-Olory,
+\emph{Cut vertex and unicyclic graphs with the maximum number of connected
+induced subgraphs}, J. Combin. Math. Combin. Comput. \textbf{128} (2026),
+119--142. \href{https://doi.org/10.61091/jcmcc128-07}{doi:10.61091/jcmcc128-07}.
+\bibitem{cacti} A. A. V. Dossou-Olory, A. Alghafri and J. L\'eon Gnonlonfoun,
+\emph{Extremal cacti for the number of connected sets},
+\href{https://arxiv.org/abs/2612.02504v1}{arXiv:2612.02504v1} (2026).
+\bibitem{he} Z. He, \emph{Generating all unicyclic minimizers at prescribed
+order and cut-vertex count}, 3 December 2026. Zenodo removed the record
+on 18 December 2026. See the
+\href{https://worldresearchstate.com/research/papers/WRS-P002588/v/1/}{full text, WRS-P002588-v1},
+the \href{https://api.datacite.org/dois/10.5281/zenodo.24801332}{DataCite description}
+and \href{https://openalex.org/works/W7242435927}{OpenAlex W7242435927}.
+\bibitem{mz} H. Ma and W. Zhang, \emph{Sharp size bounds and equality for the
+marked-set conjecture of Alghafri and Dossou-Olory. An extension of the
+bounds of AFTD and Gadagkar}, 19 December 2026.
+\href{https://zenodo.org/records/25415864}{doi:10.5281/zenodo.25415864}.
+\bibitem{mog} I. Mogensen, \emph{Chains minimise the number of connected
+induced subgraphs among graphs with a given number of cut vertices},
+7 December 2026. \href{https://doi.org/10.5281/zenodo.24957001}{doi:10.5281/zenodo.24957001}.
+\bibitem{pr} D. Pandey and P. S. Ravi, \emph{Extremal graphs with minimum
+number of connected subgraphs in a given family},
+\href{https://arxiv.org/abs/2508.06476v1}{arXiv:2508.06476v1} (2025).
+\bibitem{bd} D. Bhattacharjee, C. Demetriades, U. Bhattacharya and P. Samal,
+\emph{Unicyclic Graphs with Given Cut Vertices and the Fewest Connected
+Induced Subgraphs}. See the \href{https://github.com/anaxia-research/unicyclic-connected-sets/blob/7cfba0587c17b77c8bc0bbfe4879cce344932305/README.md}{statement and results table}
+in \emph{Unicyclic connected sets}, Anaxia Research, 7 December 2026.
+\bibitem{lw} S. Li and S. Wang, \emph{Further analysis on the total number
+of subtrees of trees}, Electron. J. Combin. \textbf{19}(4) (2012), \#P48.
+\href{https://doi.org/10.37236/2186}{doi:10.37236/2186}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
